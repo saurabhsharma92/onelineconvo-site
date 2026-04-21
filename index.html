@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Line Convo — AI Storytelling for Kids</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Fredoka', sans-serif;
+    color: #fff;
+    overflow-x: hidden;
+    background: #0a0a14;
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 60px 24px;
+    background:
+      radial-gradient(ellipse at 30% 20%, rgba(108,99,255,0.5) 0%, transparent 50%),
+      radial-gradient(ellipse at 70% 80%, rgba(236,72,153,0.4) 0%, transparent 50%),
+      linear-gradient(135deg, #1a0a3a 0%, #050010 100%);
+    position: relative;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, white, transparent),
+      radial-gradient(1px 1px at 60% 50%, white, transparent),
+      radial-gradient(1.5px 1.5px at 80% 20%, #fff8c8, transparent),
+      radial-gradient(1px 1px at 40% 70%, white, transparent),
+      radial-gradient(2px 2px at 90% 90%, white, transparent),
+      radial-gradient(1px 1px at 15% 80%, #c8d8ff, transparent),
+      radial-gradient(1.5px 1.5px at 50% 15%, white, transparent);
+    background-size: 400px 400px;
+    pointer-events: none;
+    opacity: 0.6;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 700px; }
+  .hero-emoji { font-size: 72px; margin-bottom: 16px; }
+  .hero h1 {
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 700;
+    background: linear-gradient(90deg, #c4b5fd, #fda4af, #fbbf24);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .hero p {
+    font-size: clamp(18px, 3vw, 24px);
+    color: #a5a4cf;
+    font-weight: 400;
+    line-height: 1.5;
+    margin-bottom: 32px;
+  }
+  .hero-badges {
+    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 20px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50px;
+    font-size: 14px; font-weight: 500; color: #c4b5fd;
+    backdrop-filter: blur(10px);
+  }
+
+  /* Section layout */
+  section {
+    padding: 80px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  section h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  section .subtitle {
+    text-align: center;
+    color: #a5a4cf;
+    font-size: 18px;
+    margin-bottom: 48px;
+    max-width: 600px;
+    margin-left: auto; margin-right: auto;
+  }
+
+  /* Features grid */
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .feature-card {
+    background: linear-gradient(135deg, rgba(168,85,247,0.12), rgba(59,130,246,0.12));
+    border: 1px solid rgba(168,85,247,0.25);
+    border-radius: 24px;
+    padding: 28px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(168,85,247,0.2);
+  }
+  .feature-icon { font-size: 36px; margin-bottom: 12px; }
+  .feature-card h3 { font-size: 20px; margin-bottom: 8px; }
+  .feature-card p { font-size: 14px; color: #a5a4cf; line-height: 1.6; }
+
+  /* Personas */
+  .personas-bg { background: linear-gradient(180deg, #0a0a14 0%, #1a0a3a 100%); }
+  .persona-row { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 8px; justify-content: center; flex-wrap: wrap; }
+  .persona-card {
+    flex-shrink: 0;
+    width: 140px;
+    padding: 20px 16px;
+    border-radius: 24px;
+    text-align: center;
+    border: 2px solid rgba(255,255,255,0.15);
+    transition: transform 0.2s;
+  }
+  .persona-card:hover { transform: scale(1.05); }
+  .persona-card .emoji { font-size: 40px; margin-bottom: 8px; }
+  .persona-card .name { font-weight: 700; font-size: 16px; }
+  .persona-card .tagline { font-size: 11px; color: rgba(255,255,255,0.7); margin-top: 4px; }
+
+  /* Themes showcase */
+  .themes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
+  .theme-card {
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: transform 0.2s;
+  }
+  .theme-card:hover { transform: scale(1.05); }
+  .theme-card .emoji { font-size: 28px; }
+  .theme-card .name { font-size: 14px; font-weight: 600; margin-top: 6px; }
+
+  /* Tech stack */
+  .tech-pills { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .tech-pill {
+    padding: 8px 18px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 50px;
+    font-size: 14px; color: #c4b5fd;
+  }
+
+  /* Comic mode */
+  .comic-section { background: linear-gradient(180deg, #1a0a3a 0%, #0a0a14 100%); }
+  .comic-preview {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 24px;
+    background: #fff;
+    border: 4px solid #000;
+    border-radius: 12px;
+    box-shadow: 8px 8px 0 #000;
+    position: relative;
+  }
+  .comic-preview .panel-bg {
+    height: 200px;
+    background: linear-gradient(180deg, #87CEEB, #E0F6FF);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 64px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .comic-preview .speech {
+    background: #fff;
+    border: 3px solid #000;
+    border-radius: 20px;
+    padding: 14px 18px;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 18px;
+    color: #333;
+    box-shadow: 3px 3px 0 #000;
+  }
+  .comic-preview .page-badge {
+    position: absolute;
+    top: 8px; left: 8px;
+    background: #fff;
+    border: 2px solid #000;
+    border-radius: 10px;
+    padding: 2px 10px;
+    font-size: 12px; font-weight: 700; color: #000;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 40px 24px;
+    color: #555;
+    font-size: 14px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  @media (max-width: 600px) {
+    .persona-row { justify-content: flex-start; }
+    .persona-card { width: 120px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-emoji">📖✨</div>
+    <h1>One Line Convo</h1>
+    <p>Write stories with AI — one line at a time. Pick a persona, type a line, and watch the story unfold. Built for kids who love imagination.</p>
+    <div class="hero-badges">
+      <span class="badge">📱 iOS & Android</span>
+      <span class="badge">🤖 3 AI Providers</span>
+      <span class="badge">🎨 8 Themes</span>
+      <span class="badge">🎭 6 Personas</span>
+      <span class="badge">🆓 Free Tier Available</span>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section>
+  <h2>Features</h2>
+  <p class="subtitle">Everything you need for AI-powered collaborative storytelling</p>
+  <div class="features">
+    <div class="feature-card">
+      <div class="feature-icon">📝</div>
+      <h3>Collaborative Stories</h3>
+      <p>You write a line, the AI writes the next. Each persona has its own personality, voice, and style — from cheerful to spooky to hilariously weird.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎨</div>
+      <h3>Comic Mode</h3>
+      <p>Stories come alive as comic book panels with illustrated backgrounds, emoji characters, and speech bubbles. OpenAI users get real DALL-E illustrated panels.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📖</div>
+      <h3>Book Reader</h3>
+      <p>Flip through your story as a comic book with 3D page-turn animation. Tap any panel to hear it read aloud.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">😂</div>
+      <h3>Joke Mode</h3>
+      <p>Pick any persona and get jokes told in their unique style. Sunny tells upbeat jokes, Spooky tells creepy-funny ones, Giggles goes full slapstick.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎤</div>
+      <h3>Voice Input & Output</h3>
+      <p>Speak your story lines instead of typing — perfect for younger kids. AI responses are read aloud automatically.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔄</div>
+      <h3>Mid-Story Persona Switch</h3>
+      <p>Change storytellers mid-story. Start with Sunny, switch to Spooky when things get interesting. Each line remembers who told it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONAS -->
+<div class="personas-bg">
+  <section>
+    <h2>Meet the Storytellers</h2>
+    <p class="subtitle">6 unique AI personas, each with their own voice and style</p>
+    <div class="persona-row">
+      <div class="persona-card" style="background: linear-gradient(135deg, #FFD54F, #FF8A65);">
+        <div class="emoji">☀️</div>
+        <div class="name">Sunny</div>
+        <div class="tagline">Everything is awesome!</div>
+      </div>
+      <div class="persona-card" style="background: linear-gradient(135deg, #81C784, #AED581);">
+        <div class="emoji">🤣</div>
+        <div class="name">Giggles</div>
+        <div class="tagline">Why did the dragon cross the road?</div>
+      </div>
+      <div class="persona-card" style="background: linear-gradient(135deg, #7E57C2, #311B92);">
+        <div class="emoji">👻</div>
+        <div class="name">Spooky</div>
+        <div class="tagline">Did you hear that noise...?</div>
+      </div>
+      <div class="persona-card" style="background: linear-gradient(135deg, #1565C0, #0D47A1);">
+        <div class="emoji">⚔️</div>
+        <div class="name">Captain Epic</div>
+        <div class="tagline">The quest begins NOW!</div>
+      </div>
+      <div class="persona-card" style="background: linear-gradient(135deg, #F06292, #CE93D8);">
+        <div class="emoji">🌀</div>
+        <div class="name">Weirdo</div>
+        <div class="tagline">The banana drove a spaceship.</div>
+      </div>
+      <div class="persona-card" style="background: linear-gradient(135deg, #8D6E63, #455A64);">
+        <div class="emoji">🔍</div>
+        <div class="name">Detective</div>
+        <div class="tagline">Something doesn't add up...</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- COMIC PREVIEW -->
+<div class="comic-section">
+  <section>
+    <h2>Comic Mode Preview</h2>
+    <p class="subtitle">Stories transform into illustrated comic panels in real-time</p>
+    <div class="comic-preview">
+      <div class="panel-bg">
+        <span class="page-badge">Page 3</span>
+        🐉 ☁️
+      </div>
+      <div class="speech">The dragon swooped down from the clouds, its golden scales glittering in the sunlight!</div>
+    </div>
+  </section>
+</div>
+
+<!-- THEMES -->
+<section>
+  <h2>8 Visual Themes</h2>
+  <p class="subtitle">Pick your style in Settings — each theme transforms the entire app</p>
+  <div class="themes-grid">
+    <div class="theme-card" style="background: linear-gradient(135deg, #FFE85C, #FFD422);">
+      <div class="emoji">💥</div>
+      <div class="name" style="color:#000">Comic Pop</div>
+    </div>
+    <div class="theme-card" style="background: linear-gradient(135deg, #F5E6C3, #E8D199);">
+      <div class="emoji">📜</div>
+      <div class="name" style="color:#553720">Storybook</div>
+    </div>
+    <div class="theme-card" style="background: linear-gradient(135deg, #FFD0E0, #BFE0FF);">
+      <div class="emoji">🎈</div>
+      <div class="name" style="color:#5A4A7A">Cartoon</div>
+    </div>
+    <div class="theme-card" style="background: linear-gradient(135deg, #FCF8E6, #FCF8E6);">
+      <div class="emoji">✏️</div>
+      <div class="name" style="color:#324085">Doodle</div>
+    </div>
+    <div class="theme-card" style="background: linear-gradient(135deg, #1A0A3A, #050010);">
+      <div class="emoji">🌌</div>
+      <div class="name">Cosmic</div>
+    </div>
+    <div class="theme-card" style="background: linear-gradient(135deg, #0D2A1F, #1A4D3A);">
+      <div class="emoji">🍄</div>
+      <div class="name">Forest</div>
+    </div>
+    <div class="theme-card" style="background: linear-gradient(135deg, #FFF5E1, #FFE4EC);">
+      <div class="emoji">🧸</div>
+      <div class="name" style="color:#2D1B69">Toy Box</div>
+    </div>
+    <div class="theme-card" style="background: linear-gradient(135deg, #FFD0F5, #FFF5C4);">
+      <div class="emoji">✨</div>
+      <div class="name" style="color:#2D1B69">Convo Pop</div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH -->
+<section>
+  <h2>Built With</h2>
+  <p class="subtitle">Modern cross-platform stack</p>
+  <div class="tech-pills">
+    <span class="tech-pill">Flutter</span>
+    <span class="tech-pill">Dart</span>
+    <span class="tech-pill">Firebase AI</span>
+    <span class="tech-pill">Gemini</span>
+    <span class="tech-pill">Claude</span>
+    <span class="tech-pill">OpenAI GPT</span>
+    <span class="tech-pill">DALL-E 3</span>
+    <span class="tech-pill">Hive</span>
+    <span class="tech-pill">Provider</span>
+    <span class="tech-pill">Speech-to-Text</span>
+    <span class="tech-pill">Text-to-Speech</span>
+    <span class="tech-pill">Google Fonts</span>
+  </div>
+</section>
+
+<footer>
+  <p>One Line Convo &mdash; Built by Saurabh Sharma</p>
+</footer>
+
+</body>
+</html>
